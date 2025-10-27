@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Daily Bible Verse</title>
+  <style>
+    body{font-family:system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial;display:flex;min-height:100vh;align-items:center;justify-content:center;background:#f7f7f8;margin:0;padding:20px}
+    .card{max-width:760px;background:#fff;border-radius:12px;padding:28px;box-shadow:0 6px 20px rgba(0,0,0,.08);text-align:center}
+    .verse{font-size:1.35rem;line-height:1.5;margin-bottom:14px}
+    .ref{color:#666;font-weight:600}
+    .date{margin-top:10px;color:#999;font-size:.9rem}
+    footer{margin-top:18px;color:#888;font-size:.85rem}
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div id="verse" class="verse">Loading verse...</div>
+    <div id="ref" class="ref"></div>
+    <div id="date" class="date"></div>
+    <footer>Scan daily — new verse each day</footer>
+  </div>
+
+  <script>
+    // ======= Put your verses here. =======
+    // Format: { text: "...", ref: "Book X:YY" }
+    // You can add more items; they will cycle by date.
+    const verses = [
+      { text: "For God so loved the world that he gave his one and only Son...", ref: "John 3:16" },
+      { text: "I can do all things through him who strengthens me.", ref: "Philippians 4:13" },
+      { text: "The Lord is my shepherd; I shall not want.", ref: "Psalm 23:1" },
+      { text: "Trust in the Lord with all your heart and lean not on your own understanding.", ref: "Proverbs 3:5" },
+      { text: "Be strong and courageous. Do not be afraid; do not be discouraged, for the LORD your God will be with you wherever you go.", ref: "Joshua 1:9" },
+      { text: "The Lord bless you and keep you; the Lord make his face shine on you and be gracious to you.", ref: "Numbers 6:24–25" },
+      { text: "Cast all your anxiety on him because he cares for you.", ref: "1 Peter 5:7" },
+      { text: "Come to me, all you who are weary and burdened, and I will give you rest.", ref: "Matthew 11:28" },
+      { text: "Your word is a lamp to my feet and a light to my path.", ref: "Psalm 119:105" },
+      { text: "For I know the plans I have for you, declares the Lord, plans to prosper you and not to harm you.", ref: "Jeremiah 29:11" }
+      // Add more verses to expand variety. This is a short sample.
+    ];
+
+    // ======= Display logic (do not need to change) =======
+    function getDayIndex() {
+      // Use UTC date so 'day' changes at the same UTC midnight for everyone;
+      // if you prefer local midnight use local date instead.
+      const now = new Date();
+      // Option: use local date boundary: const d = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      const d = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate()));
+      // days since epoch
+      const days = Math.floor(d.getTime() / (1000 * 60 * 60 * 24));
+      return days;
+    }
+
+    const idx = getDayIndex() % verses.length;
+    const chosen = verses[idx];
+
+    document.getElementById('verse').textContent = chosen.text;
+    document.getElementById('ref').textContent = chosen.ref;
+    const showDate = new Date();
+    document.getElementById('date').textContent = showDate.toDateString();
+  </script>
+</body>
+</html>
